@@ -1,0 +1,44 @@
+The configuration file for this mod can be found in the `config` directory.
+It is named `stackobf.json` and is formatted in JSON.
+
+<details>
+<summary><b>Default configuration file</b></summary>
+
+```json5
+{
+  "inject-logger": true,
+  "mapping-type": "yarn"
+}
+```
+
+</details>
+
+### `inject-logger` (default: `true`)
+
+Specifies whether exceptions displayed via the log4j root logger (almost every error in the console) should be remapped. Crash reports will be remapped regardless of what this is set to.
+
+### `mapping-type` (default: `"yarn"`)
+
+The mapping type is used to configure which mappings are used for remapping. Three modes are built-in: `yarn`, `mojang` and a custom one.
+To use yarn or mojang mappings, set to `"yarn"` or `"mojang"` respectively.
+
+<details>
+<summary><b>Warning for mojang mapping usage</b></summary>
+
+If mojang mappings are used, their license applies:
+> (c) 2020 Microsoft Corporation.These mappings are provided "as-is" and you bear the risk of using them. You may copy and
+use the mappings for development purposes, but you may not redistribute the mappings complete and unmodified. Microsoft
+makes no warranties, express or implied, with respect to the mappings provided here. Use and modification of this
+document or the source code (in any form) of Minecraft: Java Edition is governed by the Minecraft End User License
+Agreement available at https://account.mojang.com/documents/minecraft_eula.
+</details>
+
+Custom mappings are a bit more complex to set up. They must be in a supported format (`TINY`, `TINY_2`, `ENIGMA`, `MCP`, `SRG`, `TSRG`, `TSRG2` and `PROGUARD`). Note that only `TINY_2` and `PROGUARD` have been tested.
+
+Example of custom mapping configuration:
+```json5
+"mapping-type": {
+    "path": "custom_mappings.txt", // can be relative (resolved from game directory) or absolute path
+    "mapping-format": "TINY_2" // see above for possible formats
+}
+```
