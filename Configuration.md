@@ -19,8 +19,8 @@ Specifies whether exceptions displayed via the log4j root logger (almost every e
 
 ### `mapping-type` (default: `"yarn"`)
 
-The mapping type is used to configure which mappings are used for remapping. Three modes are built-in: `yarn`, `mojang` and a custom one.
-To use yarn or mojang mappings, set to `"yarn"` or `"mojang"` respectively.
+The mapping type is used to configure which mappings are used for remapping. Four types are built-in: `yarn`, `quilt`, `mojang` and a custom one.
+To use yarn, quilt or mojang mappings, set to `"yarn"`, `"quilt"` or `"mojang"` respectively.
 
 <details>
 <summary><b>Warning for mojang mapping usage</b></summary>
