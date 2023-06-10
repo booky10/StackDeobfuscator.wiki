@@ -6,16 +6,26 @@ It is named `stackobf.json` and is formatted in JSON.
 
 ```json5
 {
+  "config-version-dont-touch-this": 2,
   "inject-logger": true,
+  "rewrite-every-log-message": false,
   "mapping-type": "yarn"
 }
 ```
 
 </details>
 
+### `config-version-dont-touch-this` (default: `2`)
+
+Don't touch this option! This is used for automatic upgrading of the configuration to newer versions. Upgrading a configuration may remove, add or change existing values.
+
 ### `inject-logger` (default: `true`)
 
 Specifies whether exceptions displayed via the log4j root logger (almost every error in the console) should be remapped. Crash reports will be remapped regardless of what this is set to.
+
+### `rewrite-every-log-message` (default: `false`)
+
+Toggles remapping every class mentioned anywhere in the log. This also means that if players write `class_310` in chat, `MinecraftClient` will be logged to your log file.
 
 ### `mapping-type` (default: `"yarn"`)
 
